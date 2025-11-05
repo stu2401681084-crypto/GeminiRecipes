@@ -9,11 +9,11 @@ namespace CourseProject
         public static void Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
-
+            builder.WebHost.UseUrls("http://0.0.0.0:"+Environment.GetEnvironmentVariable("PORT"));
             // Add services to the container.
             builder.Services.AddControllersWithViews();
             builder.Services.AddDbContext<AppDb>(options =>
-        options.UseSqlServer(connectionString: "Server=(localdb)\\MSSQLLocalDB;Database=CoursePJ;Trusted_Connection=True;TrustServerCertificate = True"));
+            options.UseSqlServer(connectionString: "Server=(localdb)\\MSSQLLocalDB;Database=CoursePJ;Trusted_Connection=True;TrustServerCertificate = True"));
 
             var app = builder.Build();
 
