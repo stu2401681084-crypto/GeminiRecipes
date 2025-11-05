@@ -1,0 +1,44 @@
+﻿@model IEnumerable<CourseProject.Models.Ingredients>
+
+@{
+    ViewData["Title"] = "Generate Recipe";
+}
+
+<div class="container mt-5">
+    <div class="card shadow-lg border-0 rounded-4">
+        <div class="card-header bg-success text-white text-center rounded-top-4">
+            <h2 class="mb-0"><i class="bi bi-magic"></i> Generate Your Recipe</h2>
+        </div>
+
+        <div class="card-body p-4">
+            <form asp-action="Generate" method="post">
+                <fieldset>
+                    <legend class="fw-semibold mb-3 text-success">Select Your Ingredients</legend>
+
+                    <div class="row">
+                        @foreach (var item in Model)
+                        {
+                            <div class="col-md-4 col-sm-6 mb-2">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" name="choosenIngredient" value="@item.Id" id="ingredient_@item.Id" />
+                                    <label class="form-check-label" for="ingredient_@item.Id">@item.Name</label>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                </fieldset>
+
+                <div class="mt-4">
+                    <label for="prompt" class="form-label fw-semibold">Describe your preferences or recipe style</label>
+                    <textarea class="form-control rounded-3 shadow-sm" name="prompt" id="prompt" rows="4" placeholder="e.g., Make it vegan and low in calories..."></textarea>
+                </div>
+
+                <div class="mt-4 d-flex justify-content-end">
+                    <button type="submit" class="btn btn-success btn-lg px-4 shadow-sm">
+                        <i class="bi bi-robot"></i> Generate Recipe
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
